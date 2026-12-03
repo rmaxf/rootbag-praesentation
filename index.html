@@ -80,14 +80,19 @@ body.fs {
 }
 body.fs .nav {
   position:fixed;
-  bottom:24px;
-  left:50%;
-  transform:translateX(-50%);
+  bottom:0;
+  left:0;
+  right:0;
+  transform:none;
   z-index:100;
-  background:rgba(26,15,8,.85);
-  padding:10px 20px;
+  background:rgba(26,15,8,.92);
+  padding:10px 24px;
   border-radius:0;
+  justify-content:center;
+  opacity:0;
+  transition:opacity .2s;
 }
+body.fs .nav:hover, body.fs:hover .nav { opacity:1; }
 body.fs .slide.active {
   /* Scale to fill screen maintaining 16:9 */
   position:fixed;
