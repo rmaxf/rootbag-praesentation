@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>RootBag — Kaffee mit Gesicht</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300;1,400;1,700&display=swap');
+
+:root {
+  --terra: #C4622D;
+  --bg:    #FAFAF8;
+  --brown: #3B2314;
+  --sand:  #E8D5B0;
+  --sand2: #EFE3CA;
+  --dim:   #8C6B55;
+  --dim2:  #7a5c44;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:'Montserrat',sans-serif;
+  background:#1a0f08;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:32px 16px 40px;
+  gap:20px;
+}
+
+/* ── SLIDE SHELL ── */
+.slide {
+  width:1000px;
+  height:562px;
+  background:var(--bg);
+  position:relative;
+  overflow:hidden;
+  display:none;
+  flex-shrink:0;
+}
+.slide.active { display:flex; }
+
+/* ── NAV ── */
+.nav {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  color:#a8906e;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.06em;
+}
+.nav button {
+  background:var(--terra);
+  color:#fff;
+  border:none;
+  padding:10px 28px;
+  font-family:'Montserrat',sans-serif;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.1em;
+  cursor:pointer;
+  text-transform:uppercase;
+  transition:opacity .15s;
+}
+.nav button:hover { opacity:.8; }
+.nav button:disabled { opacity:.25; cursor:default; }
+#bf { padding:10px 16px; font-size:16px; line-height:1; }
+
+/* ── FULLSCREEN ── */
+:fullscreen body,
+::backdrop { background:#1a0f08; }
+
+body.fs {
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  padding:0;
+  gap:0;
+}
+body.fs .nav {
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:100;
+  background:rgba(26,15,8,.85);
+  padding:10px 20px;
+  border-radius:0;
+}
+body.fs .slide.active {
+  /* Scale to fill screen maintaining 16:9 */
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(var(--fs-scale,1));
+  transform-origin:center center;
+}
+
+/* ── SHARED ATOMS ── */
+.vbar {
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:6px;
+  background:var(--terra);
+  flex-shrink:0;
+}
+.btag {
+  position:absolute;
+  top:20px; right:28px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.22em;
+  color:var(--terra);
+  text-transform:uppercase;
+}
+.pnum {
+  position:absolute;
+  bottom:16px; right:28px;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--sand);
+}
+.kicker {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--terra);
+  margin-bottom:8px;
+  flex-shrink:0;
+}
+.htitle {
+  font-size:36px;
+  font-weight:900;
+  color:var(--brown);
+  line-height:1.1;
+  flex-shrink:0;
+}
+.rule {
+  width:40px; height:3px;
+  background:var(--terra);
+  margin:16px 0 0;
+  flex-shrink:0;
+}
+
+/* bullet list */
+ul.bl {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  flex:1;
+  min-height:0;
+  padding-top:4px;
+  justify-content:center;
+}
+ul.bl li {
+  font-size:16px;
+  font-weight:400;
+  color:var(--brown);
+  line-height:1.5;
+  padding-left:22px;
+  position:relative;
+}
+ul.bl li::before {
+  content:'';
+  position:absolute;
+  left:0; top:8px;
+  width:8px; height:8px;
+  background:var(--terra);
+}
+ul.bl li strong { font-weight:700; }
+
+
+/* ═══════════════════════════════════════
+   S1 — TITEL
+═══════════════════════════════════════ */
+#s1 { flex-direction:row; }
+
+#s1 .l {
+  width:52%;
+  padding:52px 44px 44px 54px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+#s1 .mod {
+  font-size:10px; font-weight:700;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:20px;
+}
+#s1 .big {
+  font-size:88px; font-weight:900;
+  color:var(--brown); line-height:.88;
+  letter-spacing:-.02em;
+}
+#s1 .tag {
+  font-size:22px; font-weight:300;
+  font-style:italic; color:var(--terra);
+  margin-top:16px;
+}
+#s1 .meta {
+  margin-top:32px; padding-top:20px;
+  border-top:1px solid var(--sand);
+}
+#s1 .meta p {
+  font-size:12px; font-weight:500;
+  color:var(--brown); opacity:.5;
+  line-height:2.1; letter-spacing:.05em;
+}
+#s1 .r {
+  width:48%;
+  background:var(--sand2);
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+#s1 .bgR {
+  position:absolute;
+  font-size:420px; font-weight:900;
+  color:var(--sand); right:-50px; bottom:-70px;
+  line-height:1; user-select:none; pointer-events:none;
+}
+#s1 .qbox {
+  position:relative; z-index:2;
+  padding:40px; text-align:center;
+}
+#s1 .qm {
+  font-size:100px; font-weight:900;
+  color:var(--terra); line-height:.4;
+  margin-bottom:24px;
+}
+#s1 .qt {
+  font-size:20px; font-weight:600;
+  color:var(--brown); line-height:1.6;
+}
+
+
+/* ═══════════════════════════════════════
+   S2 — EINSTIEG
+═══════════════════════════════════════ */
+#s2 { flex-direction:row; }
+
+#s2 .l {
+  width:54%;
+  padding:48px 40px 48px 60px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+  align-self:stretch;
+}
+#s2 .r {
+  width:46%; background:var(--sand2);
+  padding:48px 44px;
+  display:flex; flex-direction:column;
+  justify-content:center;
+  align-self:stretch;
+}
+#s2 .ql {
+  font-size:120px; font-weight:900;
+  color:var(--terra); line-height:.5;
+  margin-bottom:28px; flex-shrink:0;
+}
+#s2 .qt {
+  font-size:20px; font-weight:400;
+  font-style:italic; color:var(--brown);
+  line-height:1.65; flex-shrink:0;
+}
+#s2 .qs {
+  font-size:10px; flex-shrink:0;
+  font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--terra);
+  margin-top:28px;
+}
+
+
+/* ═══════════════════════════════════════
+   S3 — PRODUKT
+═══════════════════════════════════════ */
+#s3 { flex-direction:row; }
+
+#s3 .l {
+  width:58%;
+  padding:48px 40px 48px 60px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+}
+#s3 .r {
+  width:42%; background:var(--sand2);
+  padding:48px 36px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+}
+
+.chain { display:flex; flex-direction:column; gap:0; justify-content:space-evenly; flex:1; min-height:0; }
+.cstep {
+  display:flex; align-items:center; gap:18px;
+}
+.cdot {
+  width:16px; height:16px;
+  background:var(--terra); flex-shrink:0;
+  border-radius:0;
+}
+.cdot.main { width:20px; height:20px; }
+.clabel {
+  font-size:15px; font-weight:700;
+  color:var(--brown); letter-spacing:.04em;
+  text-transform:uppercase; line-height:1.3;
+}
+.clabel span {
+  display:block; font-size:12px;
+  font-weight:400; text-transform:none;
+  opacity:.6; letter-spacing:.02em;
+  margin-top:2px;
+}
+.cconn {
+  display:none;
+}
+
+
+/* ═══════════════════════════════════════
+   S4 — ZIELE
+═══════════════════════════════════════ */
+#s4 {
+  flex-direction:column;
+  padding:36px 54px 32px 60px;
+}
+#s4 .htitle { font-size:26px; margin-top:6px; }
+
+.gtable {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto 1fr 1fr 1fr;
+  flex:1;
+  margin-top:14px;
+  border:1.5px solid var(--sand);
+  overflow:hidden;
+  min-height:0;
+}
+.gh {
+  padding:10px 24px;
+  font-size:11px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+  color:var(--bg); background:var(--terra);
+  flex-shrink:0;
+}
+.gh:first-child { border-right:1.5px solid rgba(255,255,255,.2); }
+
+.gc {
+  padding:0 24px;
+  display:flex; flex-direction:column;
+  justify-content:center;
+  font-size:15px; font-weight:400;
+  color:var(--brown);
+  border-top:1px solid var(--sand);
+  line-height:1.35;
+}
+.gc:nth-child(odd) { border-right:1.5px solid var(--sand); background:var(--bg); }
+.gc:nth-child(even) { background:var(--sand2); }
+.gc strong { font-weight:700; display:block; font-size:16px; }
+.gc small { font-size:11.5px; opacity:.55; margin-top:3px; }
+
+.gfoot {
+  margin-top:12px;
+  font-size:11px; font-weight:600;
+  color:var(--brown); opacity:.45;
+  letter-spacing:.06em; flex-shrink:0;
+}
+
+
+/* ═══════════════════════════════════════
+   S5 — STRATEGIE
+═══════════════════════════════════════ */
+#s5 {
+  flex-direction:column;
+  padding:36px 54px 32px 60px;
+}
+#s5 .htitle { font-size:26px; margin-top:6px; }
+
+.sblocks {
+  display:flex; flex-direction:column;
+  gap:10px; margin-top:18px;
+  flex:1; min-height:0;
+}
+.sblock {
+  display:flex; align-items:center;
+  gap:24px; padding:0 24px;
+  background:var(--sand2);
+  border-left:5px solid var(--terra);
+  flex:1;
+}
+.snum {
+  font-size:34px; font-weight:900;
+  color:var(--terra); min-width:42px; line-height:1;
+  flex-shrink:0;
+}
+.stitle {
+  font-size:15px; font-weight:700;
+  color:var(--brown); margin-bottom:4px;
+}
+.sdesc {
+  font-size:13px; font-weight:400;
+  color:var(--brown); opacity:.68;
+}
+
+
+/* ═══════════════════════════════════════
+   S6 — STRATEGIEPROFIL
+═══════════════════════════════════════ */
+#s6 {
+  flex-direction:column;
+  padding:36px 54px 28px 60px;
+}
+#s6 .htitle { font-size:26px; margin-top:6px; }
+
+.chart-wrap {
+  flex:1; display:flex;
+  flex-direction:column;
+  margin-top:16px; min-height:0;
+}
+.chart-area {
+  flex:1; position:relative;
+  min-height:0; overflow:hidden;
+}
+svg.pchart {
+  display:block; width:100%; height:100%;
+}
+.clegend {
+  display:flex; gap:32px;
+  margin-top:10px; align-items:center;
+  flex-shrink:0;
+}
+.cli {
+  display:flex; align-items:center;
+  gap:9px; font-size:12px;
+  font-weight:600; color:var(--brown);
+  letter-spacing:.04em;
+}
+.cline-seg { width:30px; height:3px; flex-shrink:0; }
+.cnote {
+  margin-top:10px; background:var(--sand2);
+  padding:10px 18px; font-size:13px;
+  font-weight:600; color:var(--brown);
+  border-left:4px solid var(--terra);
+  flex-shrink:0;
+}
+
+
+/* ═══════════════════════════════════════
+   S7 — PRODUKTPOLITIK / BRAND
+═══════════════════════════════════════ */
+#s7 { flex-direction:row; }
+
+#s7 .l {
+  width:56%;
+  padding:48px 40px 48px 60px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+}
+#s7 .r {
+  width:44%; background:var(--sand2);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:0;
+}
+.lmock {
+  text-align:center;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  width:100%; height:100%;
+  padding:40px;
+}
+.lr { font-size:160px; font-weight:900; color:var(--terra); line-height:.85; }
+.lname { font-size:32px; font-weight:700; color:var(--brown); letter-spacing:.07em; margin-top:12px; }
+.lsub {
+  font-size:12px; font-weight:300;
+  color:var(--brown); letter-spacing:.32em;
+  text-transform:uppercase; opacity:.5; margin-top:8px;
+}
+.lsep { width:44px; height:2px; background:var(--terra); margin:20px auto; }
+.ltag { font-size:16px; font-style:italic; color:var(--dim); }
+
+
+/* ═══════════════════════════════════════
+   S8 — PLZ
+═══════════════════════════════════════ */
+#s8 {
+  flex-direction:column;
+  padding:36px 54px 28px 60px;
+}
+#s8 .htitle { font-size:26px; margin-top:6px; }
+
+.plz-wrap {
+  flex:1; display:flex;
+  gap:32px; margin-top:16px;
+  align-items:stretch; min-height:0;
+}
+.plz-chart {
+  flex:1; display:flex;
+  align-items:center; min-height:0;
+}
+svg.plzsvg {
+  display:block; width:100%;
+  height:auto; max-height:240px;
+}
+.plz-side {
+  width:260px; display:flex;
+  flex-direction:column; gap:10px;
+  justify-content:center; flex-shrink:0;
+}
+.pi {
+  padding:14px 18px;
+  background:var(--sand2);
+  border-left:4px solid var(--terra);
+  flex:1; display:flex;
+  flex-direction:column; justify-content:center;
+}
+.pi-t { font-size:14px; font-weight:700; color:var(--brown); margin-bottom:4px; }
+.pi-d { font-size:12.5px; font-weight:400; color:var(--brown); opacity:.68; line-height:1.4; }
+
+
+/* ═══════════════════════════════════════
+   S9 — PREIS
+═══════════════════════════════════════ */
+#s9 { flex-direction:row; }
+
+#s9 .l {
+  width:56%;
+  padding:48px 40px 48px 60px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+}
+#s9 .r {
+  width:44%; background:var(--sand2);
+  display:flex; flex-direction:column;
+  align-items:flex-start; justify-content:center;
+  padding:48px 44px;
+}
+.pbig { font-size:108px; font-weight:900; color:var(--terra); line-height:1; flex-shrink:0; }
+.punit { font-size:18px; font-weight:400; color:var(--dim); margin-top:4px; letter-spacing:.04em; flex-shrink:0; }
+.psep { width:44px; height:2px; background:var(--sand); margin:28px 0; flex-shrink:0; }
+.pstats { display:flex; flex-direction:column; gap:12px; width:100%; }
+.pstat-item {
+  background:rgba(250,246,239,.9);
+  border-left:3px solid var(--terra);
+  padding:12px 18px;
+}
+.pstat-val { font-size:26px; font-weight:900; color:var(--terra); line-height:1; }
+.pstat-lab { font-size:12px; font-weight:600; color:var(--brown); opacity:.6; margin-top:3px; letter-spacing:.04em; }
+
+
+/* ═══════════════════════════════════════
+   S10 — DISTRIBUTION
+═══════════════════════════════════════ */
+#s10 {
+  flex-direction:column;
+  padding:36px 54px 36px 60px;
+}
+#s10 .htitle { font-size:26px; margin-top:6px; }
+
+.dchain {
+  display:flex; align-items:center;
+  justify-content:center;
+  margin:16px 0 14px; flex-shrink:0;
+}
+.dnode { display:flex; flex-direction:column; align-items:center; gap:10px; }
+.dbox {
+  width:168px; height:66px;
+  background:var(--terra);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700;
+  color:var(--bg); text-align:center;
+  letter-spacing:.06em; text-transform:uppercase;
+}
+.dbox.lt { background:var(--sand2); color:var(--brown); }
+.dlabel {
+  font-size:10.5px; font-weight:600;
+  color:var(--dim); letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.darr {
+  width:48px; height:2px;
+  background:var(--sand); position:relative;
+  margin-bottom:28px; flex-shrink:0;
+}
+.darr::after {
+  content:'';
+  position:absolute; right:-7px; top:-5px;
+  border-left:9px solid var(--sand);
+  border-top:6px solid transparent;
+  border-bottom:6px solid transparent;
+}
+.dbullets {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px; flex-shrink:0;
+}
+.dcompare {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin-top:16px;
+  flex:1;
+  min-height:0;
+  border:1px solid var(--sand);
+  overflow:hidden;
+  grid-template-rows:auto 1fr 1fr 1fr;
+}
+.dcomp-h {
+  background:var(--terra); color:var(--bg);
+  font-size:11px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+  padding:9px 18px;
+}
+.dcomp-h:first-child { border-right:1px solid rgba(255,255,255,.2); }
+.dcomp-item {
+  padding:9px 18px;
+  font-size:13px; font-weight:500;
+  color:var(--brown);
+  border-top:1px solid var(--sand);
+  display:flex; align-items:center;
+}
+.dcomp-item.yes { background:var(--bg); }
+.dcomp-item.no  { background:var(--sand2); color:var(--brown); opacity:.65; border-left:1px solid var(--sand); }
+.db {
+  display:flex; gap:12px;
+  align-items:flex-start;
+  font-size:14px; color:var(--brown); line-height:1.4;
+}
+.db::before {
+  content:'';
+  width:7px; height:7px;
+  background:var(--terra); flex-shrink:0; margin-top:5px;
+}
+
+
+/* ═══════════════════════════════════════
+   S11 — KOMMUNIKATION
+═══════════════════════════════════════ */
+#s11 { flex-direction:row; }
+
+#s11 .l {
+  width:50%;
+  padding:48px 40px 48px 60px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+}
+#s11 .r {
+  width:50%;
+  padding:48px 44px 48px 36px;
+  display:flex; flex-direction:column;
+  justify-content:flex-start;
+}
+.kclaim {
+  background:var(--sand2); padding:22px 24px;
+  border-left:5px solid var(--terra);
+  flex:1; display:flex; flex-direction:column; justify-content:center;
+}
+.kct {
+  font-size:24px; font-weight:700;
+  font-style:italic; color:var(--terra); margin-bottom:10px;
+}
+.kcs {
+  font-size:14px; font-weight:500;
+  color:var(--brown); opacity:.75; line-height:1.65;
+}
+.kbt {
+  font-size:10px; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--terra); margin:14px 0 8px;
+  flex-shrink:0;
+}
+.ktags { display:flex; flex-wrap:wrap; gap:8px; flex-shrink:0; }
+.ktag {
+  background:var(--sand2); padding:9px 15px;
+  font-size:14px; font-weight:600;
+  color:var(--brown); border-left:3px solid var(--terra);
+}
+.ktag.atl {
+  background:var(--terra); color:var(--bg); border-left:none;
+}
+
+
+/* ═══════════════════════════════════════
+   S12 — KONSUMENTEN / SOR
+═══════════════════════════════════════ */
+#s12 {
+  flex-direction:column;
+  padding:36px 54px 32px 60px;
+}
+#s12 .htitle { font-size:28px; margin-top:6px; }
+
+.sorrow {
+  display:flex; align-items:stretch;
+  margin-top:16px; gap:0;
+  flex:1; min-height:0;
+}
+.sorbox {
+  flex:1; padding:22px 24px;
+  display:flex; flex-direction:column; gap:0;
+  justify-content:space-between;
+}
+.sorbox:nth-child(1) { background:var(--sand2); }
+.sorbox:nth-child(3) { background:var(--terra); }
+.sorbox:nth-child(5) { background:var(--sand2); }
+.sorlab {
+  font-size:10px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase;
+  margin-bottom:14px; flex-shrink:0;
+}
+.sorbox:nth-child(1) .sorlab,
+.sorbox:nth-child(5) .sorlab { color:var(--terra); }
+.sorbox:nth-child(3) .sorlab { color:rgba(255,255,255,.65); }
+.sortext {
+  font-size:15px; line-height:1.9;
+  font-weight:400; flex:1;
+}
+.sorbox:nth-child(1) .sortext,
+.sorbox:nth-child(5) .sortext { color:var(--brown); }
+.sorbox:nth-child(3) .sortext { color:var(--bg); font-weight:600; }
+.sorarr {
+  width:32px; display:flex;
+  align-items:center; justify-content:center;
+  font-size:20px; color:var(--sand); flex-shrink:0;
+}
+
+.pcard {
+  margin-top:14px; background:var(--sand2);
+  display:flex; align-items:stretch;
+  border-left:5px solid var(--terra); flex-shrink:0;
+}
+.pav {
+  width:80px; background:var(--terra);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; font-weight:900;
+  color:var(--bg); flex-shrink:0;
+}
+.pinfo { padding:16px 24px; flex:1; }
+.pname { font-size:16px; font-weight:700; color:var(--brown); margin-bottom:4px; }
+.pmeta { font-size:12px; font-weight:400; color:var(--brown); opacity:.55; margin-bottom:8px; }
+.ppain { font-size:14px; font-style:italic; color:var(--terra); font-weight:500; }
+.ptrig {
+  padding:16px 24px; display:flex;
+  flex-direction:column; justify-content:center;
+  gap:8px; border-left:1px solid var(--sand);
+}
+.ptitem {
+  font-size:14px; font-weight:500;
+  color:var(--brown); display:flex; gap:8px;
+}
+.ptitem::before { content:'→'; color:var(--terra); font-weight:700; flex-shrink:0; }
+
+
+/* ═══════════════════════════════════════
+   S13 — ROTER FADEN
+═══════════════════════════════════════ */
+#s13 {
+  flex-direction:column;
+  padding:28px 54px 28px 60px;
+}
+#s13 .htitle { font-size:26px; margin-top:4px; }
+
+.cgrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:14px; flex:1;
+  margin-top:18px; min-height:0;
+  align-content:stretch;
+}
+.citem {
+  background:var(--sand2);
+  padding:24px 24px 24px 22px;
+  border-left:5px solid var(--terra);
+  display:flex; flex-direction:column;
+  gap:10px;
+}
+.cmark { font-size:36px; font-weight:900; color:var(--terra); line-height:1; }
+.ctitle { font-size:22px; font-weight:700; color:var(--brown); line-height:1.25; }
+.cdesc { font-size:16px; font-weight:400; color:var(--brown); opacity:.68; line-height:1.5; }
+
+
+/* ═══════════════════════════════════════
+   S14 — FAZIT
+═══════════════════════════════════════ */
+#s14 { flex-direction:row; }
+
+#s14 .l {
+  width:56%;
+  display:flex; flex-direction:column;
+  align-items:flex-start; justify-content:flex-start;
+  padding:56px 48px 56px 60px;
+}
+#s14 .fkicker {
+  font-size:10px; font-weight:700;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:18px;
+}
+#s14 .ftitle {
+  font-size:80px; font-weight:900;
+  color:var(--brown); line-height:.88;
+}
+#s14 .fsub {
+  font-size:24px; font-weight:300;
+  font-style:italic; color:var(--terra); margin-top:14px;
+}
+#s14 .frule { width:48px; height:3px; background:var(--terra); margin:26px 0; }
+#s14 .fclose {
+  font-size:17px; font-weight:400;
+  color:var(--brown); line-height:1.65; max-width:360px;
+  margin-top:auto;
+}
+#s14 .fclose em { font-style:normal; font-weight:700; color:var(--terra); }
+
+#s14 .r {
+  width:44%; background:var(--sand2);
+  display:flex; flex-direction:column;
+  align-items:stretch; justify-content:center;
+  gap:0; padding:48px 44px;
+  position:relative; overflow:hidden;
+}
+#s14 .fbgR {
+  position:absolute; font-size:360px; font-weight:900;
+  color:var(--sand); right:-48px; bottom:-56px;
+  line-height:1; user-select:none; pointer-events:none;
+}
+#s14 .fstat {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column;
+  gap:14px; width:100%; flex:1;
+}
+.fstat-item {
+  display:flex; flex-direction:column;
+  padding:16px 20px; flex:1;
+  background:rgba(250,246,239,.9);
+  border-left:4px solid var(--terra);
+  justify-content:center;
+}
+.fsi-val { font-size:30px; font-weight:900; color:var(--terra); line-height:1; }
+.fsi-lab { font-size:12px; font-weight:600; color:var(--brown); opacity:.6; margin-top:4px; letter-spacing:.04em; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════ S1 TITEL ══════════ -->
+<div class="slide active" id="s1">
+  <div class="l">
+    <div class="mod">WI-BWL-23 · Prof. Dr. Großmann · DHSN</div>
+    <div>
+      <div class="big">Root<br>Bag</div>
+      <div class="tag">Kaffee mit Gesicht.</div>
+    </div>
+    <div class="meta">
+      <p>Fiktives Gründungskonzept &nbsp;·&nbsp; Specialty Coffee D2C</p>
+      <p>09. Dezember 2026</p>
+      <p>[Name 1] &nbsp;·&nbsp; [Name 2] &nbsp;·&nbsp; [Name 3] &nbsp;·&nbsp; [Name 4]</p>
+    </div>
+  </div>
+  <div class="r">
+    <div class="bgR">R</div>
+    <div class="qbox">
+      <div class="qm">"</div>
+      <div class="qt">Kein Name.<br>Kein Gesicht.<br>Keine Zahl.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ S2 EINSTIEG ══════════ -->
+<div class="slide" id="s2">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="l">
+    <div class="kicker">Hintergrund</div>
+    <div class="htitle">Alles begann<br>in einem Café.</div>
+    <div class="rule"></div>
+    <ul class="bl">
+      <li>Café Wurzelwerk, Dresden Neustadt</li>
+      <li>Eine Frage: <strong>Wer hat diesen Kaffee angebaut?</strong></li>
+      <li>Ein Siegel. Schöne Worte. Kein Name, kein Gesicht.</li>
+      <li>Keine ehrliche Antwort — also schufen wir eine.</li>
+    </ul>
+  </div>
+  <div class="r">
+    <div class="ql">"</div>
+    <div class="qt">„Echte Transparenz im Kaffeemarkt existiert nicht — sie wird nur behauptet."</div>
+    <div class="qs">— Die Idee hinter RootBag</div>
+  </div>
+  <span class="pnum">01 / 13</span>
+</div>
+
+<!-- ══════════ S3 PRODUKT ══════════ -->
+<div class="slide" id="s3">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="l">
+    <div class="kicker">Produkt</div>
+    <div class="htitle">RootBag — Kaffee mit Gesicht.</div>
+    <div class="rule"></div>
+    <ul class="bl">
+      <li>Specialty Coffee, Single Origin, 250g</li>
+      <li>Jede Packung: <strong>Name, Foto und Story</strong> des Anbauers</li>
+      <li>QR-Code → Herkunftsseite: Preis, Farm, Lot-Nr.</li>
+      <li>Vertrieb: <strong>D2C, eigener Onlineshop</strong></li>
+      <li>PLZ-Phase: <strong>Einführung</strong></li>
+    </ul>
+  </div>
+  <div class="r">
+    <div class="kicker" style="margin-bottom:18px">Direkter Weg</div>
+    <div class="chain">
+      <div class="cstep">
+        <div class="cdot"></div>
+        <div class="clabel">Farmpartner<span>Äthiopien · Kolumbien · Guatemala</span></div>
+      </div>
+      <div class="cconn"></div>
+      <div class="cstep">
+        <div class="cdot"></div>
+        <div class="clabel">Lohnrösterei<span>Frisch geröstet</span></div>
+      </div>
+      <div class="cconn"></div>
+      <div class="cstep">
+        <div class="cdot main" style="background:var(--terra)"></div>
+        <div class="clabel" style="color:var(--terra)">RootBag<span style="color:var(--brown)">Portrait + QR + Story</span></div>
+      </div>
+      <div class="cconn"></div>
+      <div class="cstep">
+        <div class="cdot"></div>
+        <div class="clabel">Kunde</div>
+      </div>
+    </div>
+  </div>
+  <span class="pnum">02 / 13</span>
+</div>
+
+<!-- ══════════ S4 ZIELE ══════════ -->
+<div class="slide" id="s4">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">SMART-Ziele</div>
+  <div class="htitle">Was wir erreichen wollen.</div>
+  <div class="gtable">
+    <div class="gh">Marktpsychologische Ziele</div>
+    <div class="gh">Marktökonomische Ziele</div>
+    <div class="gc">
+      <strong>15 % unaided Awareness</strong>
+      <small>in Zielgruppe nach 12 Monaten</small>
+    </div>
+    <div class="gc">
+      <strong>2.000 aktive Kunden</strong>
+      <small>mind. 1 Kauf in 90 Tagen, nach 12 Monaten</small>
+    </div>
+    <div class="gc">
+      <strong>NPS ≥ 55</strong>
+      <small>nach erstem Geschäftsjahr</small>
+    </div>
+    <div class="gc">
+      <strong>Bruttoumsatz ≥ 180.000 €</strong>
+      <small>in Jahr 1</small>
+    </div>
+    <div class="gc">
+      <strong>70 % Markenwert-Assoziation</strong>
+      <small>„Herkunftstransparenz" bei Erstkäufern</small>
+    </div>
+    <div class="gc">
+      <strong>25 % Abo-Conversion</strong>
+      <small>bis Ende Q2</small>
+    </div>
+  </div>
+  <div class="gfoot">Alle Ziele SMART: spezifisch · messbar · attraktiv · realistisch · terminiert</div>
+  <span class="pnum">03 / 13</span>
+</div>
+
+<!-- ══════════ S5 STRATEGIE ══════════ -->
+<div class="slide" id="s5">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">Marketingstrategie</div>
+  <div class="htitle">Unsere Strategie — vier Ebenen.</div>
+  <div class="sblocks">
+    <div class="sblock">
+      <div class="snum">01</div>
+      <div>
+        <div class="stitle">Marktfeldstrategie: Marktentwicklung (Ansoff)</div>
+        <div class="sdesc">Bestehendes Produkt — neues Transparenz-Segment</div>
+      </div>
+    </div>
+    <div class="sblock">
+      <div class="snum">02</div>
+      <div>
+        <div class="stitle">Marktstimulierung: Präferenzstrategie</div>
+        <div class="sdesc">Premium über Marke + Mehrwert — kein Preiswettbewerb</div>
+      </div>
+    </div>
+    <div class="sblock">
+      <div class="snum">03</div>
+      <div>
+        <div class="stitle">Marktsegmentierung: Nischenspezialisierung</div>
+        <div class="sdesc">LOHAS + Coffee Nerds — urban, zahlungsbereit</div>
+      </div>
+    </div>
+    <div class="sblock">
+      <div class="snum">04</div>
+      <div>
+        <div class="stitle">Marktareal: National · Wasserfallprinzip</div>
+        <div class="sdesc">DE Großstädte → DACH → EU</div>
+      </div>
+    </div>
+  </div>
+  <span class="pnum">04 / 13</span>
+</div>
+
+<!-- ══════════ S6 STRATEGIEPROFIL ══════════ -->
+<div class="slide" id="s6">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">Strategieprofil</div>
+  <div class="htitle">Wo wir stehen.</div>
+  <div class="chart-wrap">
+    <div class="chart-area">
+      <svg class="pchart" viewBox="0 0 860 250" preserveAspectRatio="xMidYMid meet">
+        <!-- y = 220-(val-1)*50 → val5=20, val4=70, val3=120, val2=170, val1=220 -->
+        <!-- grid horizontals -->
+        <line x1="60" y1="20"  x2="820" y2="20"  stroke="#E8D5B0" stroke-width="1"/>
+        <line x1="60" y1="70"  x2="820" y2="70"  stroke="#E8D5B0" stroke-width="1"/>
+        <line x1="60" y1="120" x2="820" y2="120" stroke="#E8D5B0" stroke-width="1"/>
+        <line x1="60" y1="170" x2="820" y2="170" stroke="#E8D5B0" stroke-width="1"/>
+        <line x1="60" y1="220" x2="820" y2="220" stroke="#E8D5B0" stroke-width="1.5"/>
+        <!-- vertical axis ticks -->
+        <line x1="120" y1="15" x2="120" y2="224" stroke="#D4C09A" stroke-width="1.5"/>
+        <line x1="360" y1="15" x2="360" y2="224" stroke="#D4C09A" stroke-width="1.5"/>
+        <line x1="600" y1="15" x2="600" y2="224" stroke="#D4C09A" stroke-width="1.5"/>
+        <line x1="780" y1="15" x2="780" y2="224" stroke="#D4C09A" stroke-width="1.5"/>
+        <!-- Y labels -->
+        <text x="52" y="224" text-anchor="end" font-family="Montserrat" font-size="12" fill="#c8b89a">1</text>
+        <text x="52" y="174" text-anchor="end" font-family="Montserrat" font-size="12" fill="#c8b89a">2</text>
+        <text x="52" y="124" text-anchor="end" font-family="Montserrat" font-size="12" fill="#c8b89a">3</text>
+        <text x="52" y="74"  text-anchor="end" font-family="Montserrat" font-size="12" fill="#c8b89a">4</text>
+        <text x="52" y="24"  text-anchor="end" font-family="Montserrat" font-size="12" fill="#c8b89a">5</text>
+        <!-- X labels -->
+        <text x="120" y="244" text-anchor="middle" font-family="Montserrat" font-size="14" fill="#8C7366" font-weight="600">Marktfeld</text>
+        <text x="360" y="244" text-anchor="middle" font-family="Montserrat" font-size="14" fill="#8C7366" font-weight="600">Stimulierung</text>
+        <text x="600" y="244" text-anchor="middle" font-family="Montserrat" font-size="14" fill="#8C7366" font-weight="600">Segmentierung</text>
+        <text x="780" y="244" text-anchor="middle" font-family="Montserrat" font-size="14" fill="#8C7366" font-weight="600">Marktareal</text>
+        <!-- Coffee Circle: 3,4,3,5 → 120,70,120,20 -->
+        <polyline points="120,120 360,70 600,120 780,20" fill="none" stroke="#A89080" stroke-width="2.5" stroke-dasharray="8,5"/>
+        <circle cx="120" cy="120" r="6" fill="#A89080"/>
+        <circle cx="360" cy="70"  r="6" fill="#A89080"/>
+        <circle cx="600" cy="120" r="6" fill="#A89080"/>
+        <circle cx="780" cy="20"  r="6" fill="#A89080"/>
+        <!-- The Barn: 2,5,4,2 → 170,20,70,170 -->
+        <polyline points="120,170 360,20 600,70 780,170" fill="none" stroke="#6B5040" stroke-width="2.5" stroke-dasharray="2,6"/>
+        <circle cx="120" cy="170" r="6" fill="#6B5040"/>
+        <circle cx="360" cy="20"  r="6" fill="#6B5040"/>
+        <circle cx="600" cy="70"  r="6" fill="#6B5040"/>
+        <circle cx="780" cy="170" r="6" fill="#6B5040"/>
+        <!-- RootBag: 5,5,5,5 → 20,20,20,20 -->
+        <polyline points="120,20 360,20 600,20 780,20" fill="none" stroke="#C4622D" stroke-width="4"/>
+        <circle cx="120" cy="20" r="8" fill="#C4622D"/>
+        <circle cx="360" cy="20" r="8" fill="#C4622D"/>
+        <circle cx="600" cy="20" r="8" fill="#C4622D"/>
+        <circle cx="780" cy="20" r="8" fill="#C4622D"/>
+      </svg>
+    </div>
+    <div class="clegend">
+      <div class="cli"><div class="cline-seg" style="background:#C4622D;height:4px"></div>RootBag</div>
+      <div class="cli"><div class="cline-seg" style="border-top:2.5px dashed #A89080"></div>Coffee Circle</div>
+      <div class="cli"><div class="cline-seg" style="border-top:2.5px dotted #6B5040"></div>The Barn</div>
+    </div>
+    <div class="cnote">Transparenz-D2C in dieser Kombination: unbesetzt. — Das ist unsere Leerstelle.</div>
+  </div>
+  <span class="pnum">05 / 13</span>
+</div>
+
+<!-- ══════════ S7 PRODUKTPOLITIK ══════════ -->
+<div class="slide" id="s7">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="l">
+    <div class="kicker">Produktpolitik</div>
+    <div class="htitle">Markenname, Logo,<br>Markenarchitektur.</div>
+    <div class="rule"></div>
+    <ul class="bl">
+      <li><strong>Root</strong> = Wurzel/Herkunft · <strong>Bag</strong> = Produkt</li>
+      <li><strong>Logo:</strong> stilisiertes „R" mit Wurzel-Element</li>
+      <li><strong>Dachmarke:</strong> Produkte nach Anbauer benannt</li>
+      <li><strong>Branding i. e. S.:</strong> Name + Logo</li>
+      <li><strong>Branding i. w. S.:</strong> Verpackung, QR-Seite, Tonalität</li>
+    </ul>
+  </div>
+  <div class="r">
+    <div class="lmock">
+      <div class="lr">R</div>
+      <div class="lname">RootBag</div>
+      <div class="lsub">Specialty Coffee</div>
+      <div class="lsep"></div>
+      <div class="ltag">Kaffee mit Gesicht.</div>
+    </div>
+  </div>
+  <span class="pnum">06 / 13</span>
+</div>
+
+<!-- ══════════ S8 PLZ ══════════ -->
+<div class="slide" id="s8">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">Produktpolitik</div>
+  <div class="htitle">Produktlebenszyklus: Einführungsphase.</div>
+  <div class="plz-wrap">
+    <div class="plz-chart">
+      <svg class="plzsvg" viewBox="0 0 500 230" preserveAspectRatio="xMidYMid meet">
+        <line x1="44" y1="10"  x2="44"  y2="188" stroke="#E8D5B0" stroke-width="1.5"/>
+        <line x1="44" y1="188" x2="488" y2="188" stroke="#E8D5B0" stroke-width="1.5"/>
+        <!-- shaded intro zone -->
+        <path d="M 44,178 C 84,170 104,152 136,110 L 136,188 Z" fill="rgba(196,98,45,.12)"/>
+        <!-- curve -->
+        <path d="M 44,178 C 84,170 104,152 136,110 C 168,68 190,48 232,42 C 272,36 304,46 336,70 C 366,92 396,136 436,174 C 456,184 472,188 488,188"
+          fill="none" stroke="#C4622D" stroke-width="3.5"/>
+        <!-- phase dividers -->
+        <line x1="136" y1="20" x2="136" y2="188" stroke="#E8D5B0" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="260" y1="20" x2="260" y2="188" stroke="#E8D5B0" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="384" y1="20" x2="384" y2="188" stroke="#E8D5B0" stroke-width="1" stroke-dasharray="5,4"/>
+        <!-- labels -->
+        <text x="90"  y="208" text-anchor="middle" font-family="Montserrat" font-size="13" fill="#C4622D" font-weight="700">Einführung</text>
+        <text x="198" y="208" text-anchor="middle" font-family="Montserrat" font-size="13" fill="#8C7366">Wachstum</text>
+        <text x="322" y="208" text-anchor="middle" font-family="Montserrat" font-size="13" fill="#8C7366">Reife</text>
+        <text x="436" y="208" text-anchor="middle" font-family="Montserrat" font-size="13" fill="#8C7366">Rückgang</text>
+        <!-- marker -->
+        <circle cx="88" cy="134" r="7" fill="#C4622D"/>
+        <line x1="88" y1="126" x2="88" y2="92" stroke="#C4622D" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="78" y="88" text-anchor="end" font-family="Montserrat" font-size="12" fill="#C4622D" font-weight="700">Wir sind hier</text>
+      </svg>
+    </div>
+    <div class="plz-side">
+      <div class="pi">
+        <div class="pi-t">Geringe Bekanntheit</div>
+        <div class="pi-d">→ informierende Kommunikation, Bewusstsein aufbauen</div>
+      </div>
+      <div class="pi">
+        <div class="pi-t">Noch kein Gewinn</div>
+        <div class="pi-d">→ Prämienpreis statt Penetration, DB sichern</div>
+      </div>
+      <div class="pi">
+        <div class="pi-t">Aufbauphase</div>
+        <div class="pi-d">→ gezielter Single-Channel-Vertrieb D2C</div>
+      </div>
+    </div>
+  </div>
+  <span class="pnum">07 / 13</span>
+</div>
+
+<!-- ══════════ S9 PREIS ══════════ -->
+<div class="slide" id="s9">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="l">
+    <div class="kicker">Preispolitik</div>
+    <div class="htitle">Premium mit Begründung.</div>
+    <div class="rule"></div>
+    <ul class="bl">
+      <li><strong>Prämienpreisstrategie</strong> — 17–19 €/250g</li>
+      <li>Magisches Dreieck: Kosten ✓ &nbsp;Nachfrage ✓ &nbsp;Wettbewerb ✓</li>
+      <li>Marktkorridor Specialty DE: 15–22 €/250g</li>
+      <li>DB I: <strong>3,84 €/Pkg</strong> · Break-even: <strong>238 Pkg/Monat</strong></li>
+      <li>Phase 1: keine Differenzierung — Markenaufbau Vorrang</li>
+      <li>Ausnahme: Abo-Rabatt 10 %</li>
+    </ul>
+  </div>
+  <div class="r">
+    <div class="pbig">18 €</div>
+    <div class="punit">/250g · Single Origin</div>
+    <div class="psep"></div>
+    <div class="pstats">
+      <div class="pstat-item">
+        <div class="pstat-val">238</div>
+        <div class="pstat-lab">Packungen Break-even / Monat</div>
+      </div>
+      <div class="pstat-item">
+        <div class="pstat-val">3,84 €</div>
+        <div class="pstat-lab">Deckungsbeitrag I / Packung</div>
+      </div>
+    </div>
+  </div>
+  <span class="pnum">08 / 13</span>
+</div>
+
+<!-- ══════════ S10 DISTRIBUTION ══════════ -->
+<div class="slide" id="s10">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">Distributionspolitik</div>
+  <div class="htitle">Direkter Weg zum Kunden.</div>
+  <div class="dchain">
+    <div class="dnode">
+      <div class="dbox lt">Farm&shy;partner</div>
+      <div class="dlabel">Äthiopien · etc.</div>
+    </div>
+    <div class="darr"></div>
+    <div class="dnode">
+      <div class="dbox lt">Lohn&shy;rösterei</div>
+      <div class="dlabel">Frisch geröstet</div>
+    </div>
+    <div class="darr"></div>
+    <div class="dnode">
+      <div class="dbox">Root&shy;Bag</div>
+      <div class="dlabel">D2C · Onlineshop</div>
+    </div>
+    <div class="darr"></div>
+    <div class="dnode">
+      <div class="dbox lt">Kunde</div>
+      <div class="dlabel">Lena, Jonas, …</div>
+    </div>
+  </div>
+  <div class="dbullets">
+    <div class="db"><strong>Direkter Vertrieb</strong> — kein Mittler, volle Marge</div>
+    <div class="db"><strong>Single-Channel D2C</strong> — Daten- und Story-Hoheit</div>
+    <div class="db">Kein LEH · kein Aggregator · kein Marktplatz</div>
+    <div class="db">Café Wurzelwerk = physischer Touch-Point</div>
+  </div>
+  <div class="dcompare">
+    <div class="dcomp-h">D2C</div>
+    <div class="dcomp-h">Indirekter Vertrieb (zum Vergleich)</div>
+    <div class="dcomp-item yes">Volle Marge</div>
+    <div class="dcomp-item no">Marge durch Handel reduziert</div>
+    <div class="dcomp-item yes">Kundendaten direkt</div>
+    <div class="dcomp-item no">Daten beim Händler</div>
+    <div class="dcomp-item yes">Story-Kontrolle</div>
+    <div class="dcomp-item no">Regalplatz, kein Raum für Narrative</div>
+  </div>
+  <span class="pnum">09 / 13</span>
+</div>
+
+<!-- ══════════ S11 KOMMUNIKATION ══════════ -->
+<div class="slide" id="s11">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="l">
+    <div class="kicker">Kommunikationspolitik</div>
+    <div class="htitle">Werbebotschaft &amp; Mix.</div>
+    <div class="rule"></div>
+    <ul class="bl">
+      <li>Werbebotschaft: <strong>„Kaffee mit Gesicht."</strong></li>
+      <li><strong>USP:</strong> Anbauer-Portrait auf jeder Packung</li>
+      <li><strong>UAP:</strong> „Du weißt, wer deinen Kaffee anbaut."</li>
+      <li>Lasswell-Formel: Wer · Was · Kanal · Wem · Wirkung</li>
+      <li>Schwerpunkt: <strong>BTL vor ATL</strong></li>
+    </ul>
+  </div>
+  <div class="r">
+    <div class="kicker">Botschaft &amp; Kanäle</div>
+    <div class="kclaim">
+      <div class="kct">"Kaffee mit Gesicht."</div>
+      <div class="kcs">USP: Anbauer-Portrait auf jeder Packung<br>UAP: Du weißt, wer deinen Kaffee anbaut.</div>
+    </div>
+    <div class="kbt">ATL — Above the Line</div>
+    <div class="ktags">
+      <div class="ktag atl">Instagram / Meta Ads</div>
+      <div class="ktag atl">PR · Earned Media</div>
+    </div>
+    <div class="kbt">BTL — Below the Line</div>
+    <div class="ktags">
+      <div class="ktag">Instagram Organic</div>
+      <div class="ktag">Newsletter</div>
+      <div class="ktag">Micro-Influencer</div>
+      <div class="ktag">Direktmarketing</div>
+      <div class="ktag">Crowdfunding Startnext</div>
+    </div>
+  </div>
+  <span class="pnum">10 / 13</span>
+</div>
+
+<!-- ══════════ S12 KONSUMENTEN ══════════ -->
+<div class="slide" id="s12">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">Konsumentenverhalten</div>
+  <div class="htitle">Wer kauft RootBag — und warum.</div>
+  <div class="sorrow">
+    <div class="sorbox">
+      <div class="sorlab">Stimulus</div>
+      <div class="sortext">Anbauer-Gesicht<br>QR-Code<br>Offene Zahlen<br>Verpackung/Haptik</div>
+    </div>
+    <div class="sorarr">→</div>
+    <div class="sorbox">
+      <div class="sorlab">Organismus</div>
+      <div class="sortext">Vertrauen<br>Verbundenheit<br>Neugier · Aktivierung<br>Motivation: fair handeln</div>
+    </div>
+    <div class="sorarr">→</div>
+    <div class="sorbox">
+      <div class="sorlab">Response</div>
+      <div class="sortext">Erstkauf<br>Abo-Abschluss<br>Weiterempfehlung<br>Markenbindung</div>
+    </div>
+  </div>
+  <div class="pcard">
+    <div class="pav">LH</div>
+    <div class="pinfo">
+      <div class="pname">Lena Hoffmann — Kern-Persona</div>
+      <div class="pmeta">32 · Leipzig · UX-Designerin · Haushaltsnetto >3.000 €</div>
+      <div class="ppain">„Ich zahle mehr für fairen Kaffee — aber ich weiß nicht, bei wem mein Geld landet."</div>
+    </div>
+    <div class="ptrig">
+      <div class="ptitem">Mehrets Gesicht im Instagram-Feed</div>
+      <div class="ptitem">Offene Preis-Daten auf QR-Seite</div>
+      <div class="ptitem">Kauf des Starter-Pakets</div>
+    </div>
+  </div>
+  <span class="pnum">11 / 13</span>
+</div>
+
+<!-- ══════════ S13 ROTER FADEN ══════════ -->
+<div class="slide" id="s13">
+  <div class="vbar"></div>
+  <span class="btag">RootBag</span>
+  <div class="kicker">Stimmigkeits-Check</div>
+  <div class="htitle">Alles hängt zusammen.</div>
+  <div class="cgrid">
+    <div class="citem">
+      <div class="cmark">✓</div>
+      <div class="ctitle">Zielgruppe ↔ Marketing-Mix</div>
+      <div class="cdesc">Alle vier P auf Lena ausgerichtet.</div>
+    </div>
+    <div class="citem">
+      <div class="cmark">✓</div>
+      <div class="ctitle">Ziele ↔ Strategie ↔ Mix</div>
+      <div class="cdesc">Nische + Präferenzstrategie + D2C → Zielwerte.</div>
+    </div>
+    <div class="citem">
+      <div class="cmark">✓</div>
+      <div class="ctitle">Markenversprechen ↔ Produkt</div>
+      <div class="cdesc">Transparenz ins Produkt eingebaut — kein Label.</div>
+    </div>
+    <div class="citem">
+      <div class="cmark">✓</div>
+      <div class="ctitle">Produktlebensphase ↔ Mix</div>
+      <div class="cdesc">Einführung → informierende Kommunikation + Prämienpreis.</div>
+    </div>
+  </div>
+  <span class="pnum">12 / 13</span>
+</div>
+
+<!-- ══════════ S14 FAZIT ══════════ -->
+<div class="slide" id="s14">
+  <div class="vbar"></div>
+  <div class="l">
+    <div class="fkicker">WI-BWL-23 · Gruppenarbeit · 09.12.2026</div>
+    <div>
+      <div class="ftitle">Root<br>Bag</div>
+      <div class="fsub">Kaffee mit Gesicht.</div>
+      <div class="frule"></div>
+    </div>
+    <div class="fclose">
+      Marktlücke. Konsistentes Konzept. Realistische Zahlen.<br>
+      Das Einzige, was fehlt: <em>der erste echte Kunde.</em>
+    </div>
+  </div>
+  <div class="r">
+    <div class="fbgR">R</div>
+    <div class="fstat">
+      <div class="fstat-item">
+        <div class="fsi-val">18 €</div>
+        <div class="fsi-lab">Prämienpreis / 250g</div>
+      </div>
+      <div class="fstat-item">
+        <div class="fsi-val">238</div>
+        <div class="fsi-lab">Packungen Break-even / Monat</div>
+      </div>
+      <div class="fstat-item">
+        <div class="fsi-val">2.000</div>
+        <div class="fsi-lab">Ziel-Kunden nach 12 Monaten</div>
+      </div>
+    </div>
+  </div>
+  <span class="pnum">13 / 13</span>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<div class="nav">
+  <button id="bp" onclick="go(-1)" disabled>← Zurück</button>
+  <span id="sc">1 / 14</span>
+  <button id="bn" onclick="go(1)">Weiter →</button>
+  <button id="bf" onclick="toggleFS()" title="Vollbild">⛶</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let cur = 0;
+function go(d) {
+  slides[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(slides.length-1, cur+d));
+  slides[cur].classList.add('active');
+  document.getElementById('sc').textContent = (cur+1)+' / '+slides.length;
+  document.getElementById('bp').disabled = cur===0;
+  document.getElementById('bn').disabled = cur===slides.length-1;
+}
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(1); }
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(-1);
+  if(e.key==='f'||e.key==='F') toggleFS();
+  if(e.key==='Escape' && document.fullscreenElement) document.exitFullscreen();
+});
+
+function toggleFS() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  const btn = document.getElementById('bf');
+  if (document.fullscreenElement) {
+    btn.textContent = '✕';
+    btn.title = 'Vollbild beenden';
+    document.body.classList.add('fs');
+    updateScale();
+  } else {
+    btn.textContent = '⛶';
+    btn.title = 'Vollbild';
+    document.body.classList.remove('fs');
+    document.documentElement.style.removeProperty('--fs-scale');
+  }
+});
+
+function updateScale() {
+  const scaleX = window.innerWidth / 1000;
+  const scaleY = window.innerHeight / 562;
+  const scale = Math.min(scaleX, scaleY);
+  document.documentElement.style.setProperty('--fs-scale', scale);
+}
+window.addEventListener('resize', () => { if(document.fullscreenElement) updateScale(); });
+</script>
+</body>
+</html>
