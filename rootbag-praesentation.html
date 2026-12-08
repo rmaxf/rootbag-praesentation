@@ -191,7 +191,7 @@ ul.bl li strong { font-weight:700; }
   flex-direction:column;
   justify-content:space-between;
 }
-#s1 .mod {
+#s1 .mod { text-transform:none;
   font-size:10px; font-weight:700;
   letter-spacing:.22em; text-transform:uppercase;
   color:var(--terra); margin-bottom:20px;
@@ -849,6 +849,23 @@ svg.plzsvg {
 .fsi-val { font-size:30px; font-weight:900; color:var(--terra); line-height:1; }
 .fsi-lab { font-size:12px; font-weight:600; color:var(--brown); opacity:.6; margin-top:4px; letter-spacing:.04em; }
 
+
+/* ── ADDITIONS ── */
+.fact { background:rgba(250,246,239,.9); border-left:4px solid var(--terra); padding:20px 24px; margin-top:16px; }
+.fv { font-size:44px; font-weight:900; color:var(--terra); line-height:1; }
+.fl { font-size:14px; font-weight:500; color:var(--brown); opacity:.75; line-height:1.45; margin-top:8px; }
+.src { position:absolute; left:60px; bottom:12px; max-width:700px; font-size:8.5px; font-weight:500; color:var(--brown); opacity:.5; letter-spacing:.03em; line-height:1.4; z-index:3; }
+#s2 .r .kicker { margin-bottom:2px; }
+.packwrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+.packsvg { display:block; height:100%; width:100%; }
+.packcap { font-size:11px; font-weight:600; color:var(--brown); opacity:.5; text-align:center; margin-top:6px; letter-spacing:.04em; flex-shrink:0; }
+#s7 .r { position:relative; overflow:hidden; }
+#s7 .bgR2 { position:absolute; font-size:440px; font-weight:900; color:var(--sand); right:-64px; bottom:-84px; line-height:1; user-select:none; pointer-events:none; opacity:.8; }
+#s7 .lmock { position:relative; z-index:2; padding:30px 40px; }
+.logosvg { display:block; width:210px; height:auto; }
+#s14 .fnote { position:relative; z-index:2; margin-top:16px; padding-top:12px; border-top:1px solid var(--sand); font-size:11.5px; font-weight:500; color:var(--brown); opacity:.75; line-height:1.55; }
+#s14 .fnote strong { font-weight:700; }
+
 </style>
 </head>
 <body>
@@ -856,7 +873,7 @@ svg.plzsvg {
 <!-- ══════════ S1 TITEL ══════════ -->
 <div class="slide active" id="s1">
   <div class="l">
-    <div class="mod">WI-BWL-23 · Prof. Dr. Großmann · DHSN</div>
+    <div class="mod">WI-BWL-23 · PROF. DR. GROẞMANN · DHSN</div>
     <div>
       <div class="big">Root<br>Bag</div>
       <div class="tag">Kaffee mit Gesicht.</div>
@@ -864,14 +881,14 @@ svg.plzsvg {
     <div class="meta">
       <p>Fiktives Gründungskonzept &nbsp;·&nbsp; Specialty Coffee D2C</p>
       <p>09. Dezember 2026</p>
-      <p>[Name 1] &nbsp;·&nbsp; [Name 2] &nbsp;·&nbsp; [Name 3] &nbsp;·&nbsp; [Name 4]</p>
+      <p>Max Reimann &nbsp;·&nbsp; Samira Drögsler &nbsp;·&nbsp; Leni Volk &nbsp;·&nbsp; Luca Meyer</p>
     </div>
   </div>
   <div class="r">
     <div class="bgR">R</div>
     <div class="qbox">
       <div class="qm">"</div>
-      <div class="qt">Kein Name.<br>Kein Gesicht.<br>Keine Zahl.</div>
+      <div class="qt">Wer hat diesen<br>Kaffee angebaut?</div>
     </div>
   </div>
 </div>
@@ -886,16 +903,23 @@ svg.plzsvg {
     <div class="rule"></div>
     <ul class="bl">
       <li>Café Wurzelwerk, Dresden Neustadt</li>
-      <li>Eine Frage: <strong>Wer hat diesen Kaffee angebaut?</strong></li>
-      <li>Ein Siegel. Schöne Worte. Kein Name, kein Gesicht.</li>
-      <li>Keine ehrliche Antwort — also schufen wir eine.</li>
+      <li>Die Frage am Tresen: <strong>Wer hat diesen Kaffee angebaut?</strong></li>
+      <li>Die Antwort: ein Siegel und ein paar freundliche Sätze</li>
+      <li>Aus dieser Lücke wurde RootBag</li>
     </ul>
   </div>
   <div class="r">
-    <div class="ql">"</div>
-    <div class="qt">„Echte Transparenz im Kaffeemarkt existiert nicht — sie wird nur behauptet."</div>
-    <div class="qs">— Die Idee hinter RootBag</div>
+    <div class="kicker">Marktbefund</div>
+    <div class="fact">
+      <div class="fv">+8,6 %</div>
+      <div class="fl">Wachstum pro Jahr im Specialty-Coffee-Markt Deutschland (2025 bis 2031)</div>
+    </div>
+    <div class="fact">
+      <div class="fv">0 von 8</div>
+      <div class="fl">recherchierten Anbietern zeigen ein Anbauerportrait auf Produktebene</div>
+    </div>
   </div>
+  <div class="src" style="max-width:440px">Quellen: Mordor Intelligence, Germany Coffee Market (2025); eigene Wettbewerbsrecherche (Coffee Circle, The Barn, 19grams, Five Elephant, Quijote, Roastmarket, Dinzler, Tchibo), Stand Okt. 2026</div>
   <span class="pnum">01 / 13</span>
 </div>
 
@@ -905,39 +929,52 @@ svg.plzsvg {
   <span class="btag">RootBag</span>
   <div class="l">
     <div class="kicker">Produkt</div>
-    <div class="htitle">RootBag — Kaffee mit Gesicht.</div>
+    <div class="htitle">RootBag,<br>Kaffee mit Gesicht.</div>
     <div class="rule"></div>
     <ul class="bl">
-      <li>Specialty Coffee, Single Origin, 250g</li>
-      <li>Jede Packung: <strong>Name, Foto und Story</strong> des Anbauers</li>
-      <li>QR-Code → Herkunftsseite: Preis, Farm, Lot-Nr.</li>
-      <li>Vertrieb: <strong>D2C, eigener Onlineshop</strong></li>
-      <li>PLZ-Phase: <strong>Einführung</strong></li>
+      <li>Specialty Coffee, Single Origin, 250 g</li>
+      <li>Auf jeder Packung: <strong>Name, Foto und Geschichte</strong> des Anbauers</li>
+      <li>QR-Code zur Herkunftsseite: Farm, Lot und gezahlter Preis</li>
+      <li>Vertrieb: <strong>D2C, nur über den eigenen Onlineshop</strong></li>
+      <li>Produktlebenszyklus: <strong>Einführungsphase</strong></li>
     </ul>
   </div>
   <div class="r">
-    <div class="kicker" style="margin-bottom:18px">Direkter Weg</div>
-    <div class="chain">
-      <div class="cstep">
-        <div class="cdot"></div>
-        <div class="clabel">Farmpartner<span>Äthiopien · Kolumbien · Guatemala</span></div>
-      </div>
-      <div class="cconn"></div>
-      <div class="cstep">
-        <div class="cdot"></div>
-        <div class="clabel">Lohnrösterei<span>Frisch geröstet</span></div>
-      </div>
-      <div class="cconn"></div>
-      <div class="cstep">
-        <div class="cdot main" style="background:var(--terra)"></div>
-        <div class="clabel" style="color:var(--terra)">RootBag<span style="color:var(--brown)">Portrait + QR + Story</span></div>
-      </div>
-      <div class="cconn"></div>
-      <div class="cstep">
-        <div class="cdot"></div>
-        <div class="clabel">Kunde</div>
-      </div>
+    <div class="kicker" style="margin-bottom:6px">So sieht die Packung aus</div>
+    <div class="packwrap">
+      <svg class="packsvg" viewBox="0 0 260 446" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="pclip"><circle cx="130" cy="164" r="52"/></clipPath></defs>
+        <ellipse cx="130" cy="438" rx="84" ry="6" fill="#3B2314" opacity=".13"/>
+        <path d="M30,18 L230,18 Q238,18 238,26 L238,424 Q238,432 230,432 L30,432 Q22,432 22,424 L22,26 Q22,18 30,18 Z" fill="#EBDCC0" stroke="#D2BE95" stroke-width="1.5"/>
+        <rect x="22" y="18" width="216" height="24" rx="8" fill="#DCC9A3"/>
+        <line x1="30" y1="31" x2="230" y2="31" stroke="#C4AE82" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="210" cy="64" r="6" fill="#D6C298" stroke="#C4AE82" stroke-width="1"/>
+        <text x="130" y="76" text-anchor="middle" font-family="Montserrat" font-size="18" font-weight="900" fill="#3B2314" letter-spacing=".6">RootBag</text>
+        <text x="130" y="89" text-anchor="middle" font-family="Montserrat" font-size="6.5" font-weight="600" fill="#8C6B55" letter-spacing="2.2">SPECIALTY COFFEE</text>
+        <circle cx="130" cy="164" r="52" fill="#C4622D"/>
+        <g clip-path="url(#pclip)">
+          <circle cx="130" cy="150" r="19" fill="#F3E4C9"/>
+          <path d="M78,222 C82,190 104,180 130,180 C156,180 178,190 182,222 Z" fill="#F3E4C9"/>
+        </g>
+        <circle cx="130" cy="164" r="55" fill="none" stroke="#3B2314" stroke-width=".8" opacity=".3"/>
+        <text x="130" y="244" text-anchor="middle" font-family="Montserrat" font-size="15" font-weight="800" fill="#3B2314">Mehret Alemu</text>
+        <text x="130" y="259" text-anchor="middle" font-family="Montserrat" font-size="10" font-weight="600" fill="#8C6B55">Guji, Äthiopien</text>
+        <rect x="118" y="267" width="24" height="2" fill="#C4622D"/>
+        <text x="130" y="284" text-anchor="middle" font-family="Montserrat" font-size="8.5" font-weight="500" fill="#3B2314">Heirloom · Washed · 1.950 m</text>
+        <text x="130" y="297" text-anchor="middle" font-family="Montserrat" font-size="8.5" font-style="italic" font-weight="500" fill="#C4622D">Bergamotte · Jasmin · Pfirsich</text>
+        <rect x="40" y="308" width="180" height="44" rx="2" fill="#FAFAF8" fill-opacity=".8" stroke="#C4622D" stroke-width=".8"/>
+        <text x="48" y="320" font-family="Montserrat" font-size="5.8" font-weight="700" fill="#C4622D" letter-spacing="1.8">TRANSPARENZ</text>
+        <text x="48" y="333" font-family="Montserrat" font-size="8.5" font-weight="700" fill="#3B2314">Gezahlt: 9,50 €/kg Rohkaffee</text>
+        <text x="48" y="345" font-family="Montserrat" font-size="8.5" font-weight="500" fill="#3B2314" opacity=".72">Weltmarkt: ca. 3,10 €/kg</text>
+        <rect x="40" y="364" width="48" height="48" fill="#FAFAF8" fill-opacity=".85"/>
+        <g transform="translate(43.9,367.9)" fill="#3B2314"><rect x="0.00" y="0.00" width="2.72" height="2.72"/><rect x="2.60" y="0.00" width="2.72" height="2.72"/><rect x="5.20" y="0.00" width="2.72" height="2.72"/><rect x="7.80" y="0.00" width="2.72" height="2.72"/><rect x="10.40" y="0.00" width="2.72" height="2.72"/><rect x="13.00" y="0.00" width="2.72" height="2.72"/><rect x="15.60" y="0.00" width="2.72" height="2.72"/><rect x="20.80" y="0.00" width="2.72" height="2.72"/><rect x="26.00" y="0.00" width="2.72" height="2.72"/><rect x="28.60" y="0.00" width="2.72" height="2.72"/><rect x="31.20" y="0.00" width="2.72" height="2.72"/><rect x="33.80" y="0.00" width="2.72" height="2.72"/><rect x="36.40" y="0.00" width="2.72" height="2.72"/><rect x="39.00" y="0.00" width="2.72" height="2.72"/><rect x="41.60" y="0.00" width="2.72" height="2.72"/><rect x="0.00" y="2.60" width="2.72" height="2.72"/><rect x="15.60" y="2.60" width="2.72" height="2.72"/><rect x="26.00" y="2.60" width="2.72" height="2.72"/><rect x="41.60" y="2.60" width="2.72" height="2.72"/><rect x="0.00" y="5.20" width="2.72" height="2.72"/><rect x="5.20" y="5.20" width="2.72" height="2.72"/><rect x="7.80" y="5.20" width="2.72" height="2.72"/><rect x="10.40" y="5.20" width="2.72" height="2.72"/><rect x="15.60" y="5.20" width="2.72" height="2.72"/><rect x="26.00" y="5.20" width="2.72" height="2.72"/><rect x="31.20" y="5.20" width="2.72" height="2.72"/><rect x="33.80" y="5.20" width="2.72" height="2.72"/><rect x="36.40" y="5.20" width="2.72" height="2.72"/><rect x="41.60" y="5.20" width="2.72" height="2.72"/><rect x="0.00" y="7.80" width="2.72" height="2.72"/><rect x="5.20" y="7.80" width="2.72" height="2.72"/><rect x="7.80" y="7.80" width="2.72" height="2.72"/><rect x="10.40" y="7.80" width="2.72" height="2.72"/><rect x="15.60" y="7.80" width="2.72" height="2.72"/><rect x="20.80" y="7.80" width="2.72" height="2.72"/><rect x="26.00" y="7.80" width="2.72" height="2.72"/><rect x="31.20" y="7.80" width="2.72" height="2.72"/><rect x="33.80" y="7.80" width="2.72" height="2.72"/><rect x="36.40" y="7.80" width="2.72" height="2.72"/><rect x="41.60" y="7.80" width="2.72" height="2.72"/><rect x="0.00" y="10.40" width="2.72" height="2.72"/><rect x="5.20" y="10.40" width="2.72" height="2.72"/><rect x="7.80" y="10.40" width="2.72" height="2.72"/><rect x="10.40" y="10.40" width="2.72" height="2.72"/><rect x="15.60" y="10.40" width="2.72" height="2.72"/><rect x="26.00" y="10.40" width="2.72" height="2.72"/><rect x="31.20" y="10.40" width="2.72" height="2.72"/><rect x="33.80" y="10.40" width="2.72" height="2.72"/><rect x="36.40" y="10.40" width="2.72" height="2.72"/><rect x="41.60" y="10.40" width="2.72" height="2.72"/><rect x="0.00" y="13.00" width="2.72" height="2.72"/><rect x="15.60" y="13.00" width="2.72" height="2.72"/><rect x="26.00" y="13.00" width="2.72" height="2.72"/><rect x="41.60" y="13.00" width="2.72" height="2.72"/><rect x="0.00" y="15.60" width="2.72" height="2.72"/><rect x="2.60" y="15.60" width="2.72" height="2.72"/><rect x="5.20" y="15.60" width="2.72" height="2.72"/><rect x="7.80" y="15.60" width="2.72" height="2.72"/><rect x="10.40" y="15.60" width="2.72" height="2.72"/><rect x="13.00" y="15.60" width="2.72" height="2.72"/><rect x="15.60" y="15.60" width="2.72" height="2.72"/><rect x="20.80" y="15.60" width="2.72" height="2.72"/><rect x="26.00" y="15.60" width="2.72" height="2.72"/><rect x="28.60" y="15.60" width="2.72" height="2.72"/><rect x="31.20" y="15.60" width="2.72" height="2.72"/><rect x="33.80" y="15.60" width="2.72" height="2.72"/><rect x="36.40" y="15.60" width="2.72" height="2.72"/><rect x="39.00" y="15.60" width="2.72" height="2.72"/><rect x="41.60" y="15.60" width="2.72" height="2.72"/><rect x="5.20" y="20.80" width="2.72" height="2.72"/><rect x="7.80" y="20.80" width="2.72" height="2.72"/><rect x="10.40" y="20.80" width="2.72" height="2.72"/><rect x="18.20" y="20.80" width="2.72" height="2.72"/><rect x="31.20" y="20.80" width="2.72" height="2.72"/><rect x="33.80" y="20.80" width="2.72" height="2.72"/><rect x="39.00" y="20.80" width="2.72" height="2.72"/><rect x="41.60" y="20.80" width="2.72" height="2.72"/><rect x="20.80" y="23.40" width="2.72" height="2.72"/><rect x="23.40" y="23.40" width="2.72" height="2.72"/><rect x="26.00" y="23.40" width="2.72" height="2.72"/><rect x="28.60" y="23.40" width="2.72" height="2.72"/><rect x="0.00" y="26.00" width="2.72" height="2.72"/><rect x="2.60" y="26.00" width="2.72" height="2.72"/><rect x="5.20" y="26.00" width="2.72" height="2.72"/><rect x="7.80" y="26.00" width="2.72" height="2.72"/><rect x="10.40" y="26.00" width="2.72" height="2.72"/><rect x="13.00" y="26.00" width="2.72" height="2.72"/><rect x="15.60" y="26.00" width="2.72" height="2.72"/><rect x="20.80" y="26.00" width="2.72" height="2.72"/><rect x="23.40" y="26.00" width="2.72" height="2.72"/><rect x="36.40" y="26.00" width="2.72" height="2.72"/><rect x="39.00" y="26.00" width="2.72" height="2.72"/><rect x="41.60" y="26.00" width="2.72" height="2.72"/><rect x="0.00" y="28.60" width="2.72" height="2.72"/><rect x="15.60" y="28.60" width="2.72" height="2.72"/><rect x="20.80" y="28.60" width="2.72" height="2.72"/><rect x="26.00" y="28.60" width="2.72" height="2.72"/><rect x="31.20" y="28.60" width="2.72" height="2.72"/><rect x="39.00" y="28.60" width="2.72" height="2.72"/><rect x="41.60" y="28.60" width="2.72" height="2.72"/><rect x="0.00" y="31.20" width="2.72" height="2.72"/><rect x="5.20" y="31.20" width="2.72" height="2.72"/><rect x="7.80" y="31.20" width="2.72" height="2.72"/><rect x="10.40" y="31.20" width="2.72" height="2.72"/><rect x="15.60" y="31.20" width="2.72" height="2.72"/><rect x="23.40" y="31.20" width="2.72" height="2.72"/><rect x="28.60" y="31.20" width="2.72" height="2.72"/><rect x="31.20" y="31.20" width="2.72" height="2.72"/><rect x="39.00" y="31.20" width="2.72" height="2.72"/><rect x="41.60" y="31.20" width="2.72" height="2.72"/><rect x="0.00" y="33.80" width="2.72" height="2.72"/><rect x="5.20" y="33.80" width="2.72" height="2.72"/><rect x="7.80" y="33.80" width="2.72" height="2.72"/><rect x="10.40" y="33.80" width="2.72" height="2.72"/><rect x="15.60" y="33.80" width="2.72" height="2.72"/><rect x="20.80" y="33.80" width="2.72" height="2.72"/><rect x="28.60" y="33.80" width="2.72" height="2.72"/><rect x="31.20" y="33.80" width="2.72" height="2.72"/><rect x="33.80" y="33.80" width="2.72" height="2.72"/><rect x="36.40" y="33.80" width="2.72" height="2.72"/><rect x="41.60" y="33.80" width="2.72" height="2.72"/><rect x="0.00" y="36.40" width="2.72" height="2.72"/><rect x="5.20" y="36.40" width="2.72" height="2.72"/><rect x="7.80" y="36.40" width="2.72" height="2.72"/><rect x="10.40" y="36.40" width="2.72" height="2.72"/><rect x="15.60" y="36.40" width="2.72" height="2.72"/><rect x="23.40" y="36.40" width="2.72" height="2.72"/><rect x="26.00" y="36.40" width="2.72" height="2.72"/><rect x="31.20" y="36.40" width="2.72" height="2.72"/><rect x="36.40" y="36.40" width="2.72" height="2.72"/><rect x="39.00" y="36.40" width="2.72" height="2.72"/><rect x="41.60" y="36.40" width="2.72" height="2.72"/><rect x="0.00" y="39.00" width="2.72" height="2.72"/><rect x="15.60" y="39.00" width="2.72" height="2.72"/><rect x="20.80" y="39.00" width="2.72" height="2.72"/><rect x="28.60" y="39.00" width="2.72" height="2.72"/><rect x="33.80" y="39.00" width="2.72" height="2.72"/><rect x="36.40" y="39.00" width="2.72" height="2.72"/><rect x="0.00" y="41.60" width="2.72" height="2.72"/><rect x="2.60" y="41.60" width="2.72" height="2.72"/><rect x="5.20" y="41.60" width="2.72" height="2.72"/><rect x="7.80" y="41.60" width="2.72" height="2.72"/><rect x="10.40" y="41.60" width="2.72" height="2.72"/><rect x="13.00" y="41.60" width="2.72" height="2.72"/><rect x="15.60" y="41.60" width="2.72" height="2.72"/><rect x="20.80" y="41.60" width="2.72" height="2.72"/><rect x="26.00" y="41.60" width="2.72" height="2.72"/><rect x="28.60" y="41.60" width="2.72" height="2.72"/><rect x="33.80" y="41.60" width="2.72" height="2.72"/><rect x="36.40" y="41.60" width="2.72" height="2.72"/><rect x="39.00" y="41.60" width="2.72" height="2.72"/><rect x="41.60" y="41.60" width="2.72" height="2.72"/></g>
+        <text x="98" y="383" font-family="Montserrat" font-size="8" font-weight="700" fill="#3B2314">Scannen:</text>
+        <text x="98" y="395" font-family="Montserrat" font-size="8" font-weight="500" fill="#3B2314" opacity=".8">Farm, Lot, Preis</text>
+        <text x="98" y="407" font-family="Montserrat" font-size="8" font-weight="500" fill="#3B2314" opacity=".8">und Geschichte</text>
+        <text x="130" y="424" text-anchor="middle" font-family="Montserrat" font-size="7" font-weight="600" fill="#8C6B55" letter-spacing="1">250 G · SINGLE ORIGIN</text>
+      </svg>
     </div>
+    <div class="packcap">Beispiel: fiktive Anbauerin, Beispielwerte</div>
   </div>
   <span class="pnum">02 / 13</span>
 </div>
@@ -953,30 +990,30 @@ svg.plzsvg {
     <div class="gh">Marktökonomische Ziele</div>
     <div class="gc">
       <strong>15 % unaided Awareness</strong>
-      <small>in Zielgruppe nach 12 Monaten</small>
+      <small>Zielgruppe urban, 28–45 · 12 Monate nach Launch</small>
     </div>
     <div class="gc">
       <strong>2.000 aktive Kunden</strong>
-      <small>mind. 1 Kauf in 90 Tagen, nach 12 Monaten</small>
+      <small>mind. 1 Kauf in 90 Tagen · Deutschland · bis 31.12.2027</small>
     </div>
     <div class="gc">
       <strong>NPS ≥ 55</strong>
-      <small>nach erstem Geschäftsjahr</small>
+      <small>alle Kunden · Ende des ersten Geschäftsjahres</small>
     </div>
     <div class="gc">
       <strong>Bruttoumsatz ≥ 180.000 €</strong>
-      <small>in Jahr 1</small>
+      <small>Onlineshop · Geschäftsjahr 2027</small>
     </div>
     <div class="gc">
       <strong>70 % Markenwert-Assoziation</strong>
-      <small>„Herkunftstransparenz" bei Erstkäufern</small>
+      <small>„Herkunftstransparenz“ bei Erstkäufern · nach 6 Monaten</small>
     </div>
     <div class="gc">
       <strong>25 % Abo-Conversion</strong>
-      <small>bis Ende Q2</small>
+      <small>der Erstkäufer · bis 30.06.2027 (Q2)</small>
     </div>
   </div>
-  <div class="gfoot">Alle Ziele SMART: spezifisch · messbar · attraktiv · realistisch · terminiert</div>
+  <div class="gfoot">SMART: spezifisch · messbar · attraktiv · realistisch · terminiert &nbsp;|&nbsp; Launch: 01.01.2027 &nbsp;|&nbsp; Zielbereich: RootBag, Deutschland</div>
   <span class="pnum">03 / 13</span>
 </div>
 
@@ -985,27 +1022,27 @@ svg.plzsvg {
   <div class="vbar"></div>
   <span class="btag">RootBag</span>
   <div class="kicker">Marketingstrategie</div>
-  <div class="htitle">Unsere Strategie — vier Ebenen.</div>
+  <div class="htitle">Unsere Strategie in vier Ebenen.</div>
   <div class="sblocks">
     <div class="sblock">
       <div class="snum">01</div>
       <div>
         <div class="stitle">Marktfeldstrategie: Marktentwicklung (Ansoff)</div>
-        <div class="sdesc">Bestehendes Produkt — neues Transparenz-Segment</div>
+        <div class="sdesc">Bestehendes Produkt, neue Verwendergruppe: Transparenz-Käufer</div>
       </div>
     </div>
     <div class="sblock">
       <div class="snum">02</div>
       <div>
         <div class="stitle">Marktstimulierung: Präferenzstrategie</div>
-        <div class="sdesc">Premium über Marke + Mehrwert — kein Preiswettbewerb</div>
+        <div class="sdesc">Premium über Marke und Mehrwert, kein Preiswettbewerb</div>
       </div>
     </div>
     <div class="sblock">
       <div class="snum">03</div>
       <div>
         <div class="stitle">Marktsegmentierung: Nischenspezialisierung</div>
-        <div class="sdesc">LOHAS + Coffee Nerds — urban, zahlungsbereit</div>
+        <div class="sdesc">LOHAS und Coffee Nerds, urban, zahlungsbereit</div>
       </div>
     </div>
     <div class="sblock">
@@ -1076,8 +1113,9 @@ svg.plzsvg {
       <div class="cli"><div class="cdot-leg" style="background:#A89080"></div>Coffee Circle</div>
       <div class="cli"><div class="cdot-leg" style="background:#6B5040"></div>The Barn</div>
     </div>
-    <div class="cnote">Transparenz-D2C in dieser Kombination: unbesetzt. — Das ist unsere Leerstelle.</div>
+    <div class="cnote">Nische, Premium und nationaler D2C-Vertrieb mit Anbauerportrait pro Packung: in unserer Recherche bei keinem Anbieter zu finden.</div>
   </div>
+  <div class="src">Skala 1 bis 5: eigene Einschätzung auf Basis der Wettbewerbsrecherche (Okt. 2026)</div>
   <span class="pnum">05 / 13</span>
 </div>
 
@@ -1099,7 +1137,19 @@ svg.plzsvg {
   </div>
   <div class="r">
     <div class="lmock">
-      <div class="lr">R</div>
+      <svg class="logosvg" viewBox="0 0 200 232" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#C4622D" stroke-linejoin="round">
+          <path d="M62,162 L62,30 L112,30 C150,30 150,100 112,100 L62,100" stroke-width="26" stroke-linecap="butt"/>
+          <path d="M108,100 L150,162" stroke-width="26" stroke-linecap="butt"/>
+        </g>
+        <g fill="none" stroke="#C4622D" stroke-linecap="round" opacity=".7">
+          <path d="M62,162 C62,188 48,202 34,228" stroke-width="4"/>
+          <path d="M62,162 C64,190 72,206 80,230" stroke-width="3"/>
+          <path d="M55,192 C45,196 33,194 20,188" stroke-width="2"/>
+          <path d="M146,160 C150,186 160,202 172,224" stroke-width="4"/>
+          <path d="M153,192 C163,190 175,188 188,192" stroke-width="2"/>
+        </g>
+      </svg>
       <div class="lname">RootBag</div>
       <div class="lsub">Specialty Coffee</div>
       <div class="lsep"></div>
@@ -1135,9 +1185,9 @@ svg.plzsvg {
         <text x="322" y="208" text-anchor="middle" font-family="Montserrat" font-size="13" fill="#8C7366">Reife</text>
         <text x="436" y="208" text-anchor="middle" font-family="Montserrat" font-size="13" fill="#8C7366">Rückgang</text>
         <!-- marker -->
-        <circle cx="88" cy="134" r="7" fill="#C4622D"/>
-        <line x1="88" y1="126" x2="88" y2="92" stroke="#C4622D" stroke-width="1.5" stroke-dasharray="3,2"/>
-        <text x="78" y="88" text-anchor="end" font-family="Montserrat" font-size="12" fill="#C4622D" font-weight="700">Wir sind hier</text>
+        <circle cx="88" cy="166" r="7" fill="#C4622D"/>
+        <line x1="88" y1="158" x2="88" y2="96" stroke="#C4622D" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="88" y="88" text-anchor="middle" font-family="Montserrat" font-size="12" fill="#C4622D" font-weight="700">Wir sind hier</text>
       </svg>
     </div>
     <div class="plz-side">
@@ -1167,11 +1217,11 @@ svg.plzsvg {
     <div class="htitle">Premium mit Begründung.</div>
     <div class="rule"></div>
     <ul class="bl">
-      <li><strong>Prämienpreisstrategie</strong> — 17–19 €/250g</li>
-      <li>Magisches Dreieck: Kosten ✓ &nbsp;Nachfrage ✓ &nbsp;Wettbewerb ✓</li>
-      <li>Marktkorridor Specialty DE: 15–22 €/250g</li>
+      <li><strong>Prämienpreisstrategie:</strong> 17–19 €/250g</li>
+      <li>Magisches Dreieck: Kosten, Nachfrage, Wettbewerb ✓</li>
+      <li>Mid- bis Ultra-Premium im Markt: 15–22 €/250g</li>
       <li>DB I: <strong>3,84 €/Pkg</strong> · Break-even: <strong>238 Pkg/Monat</strong></li>
-      <li>Phase 1: keine Differenzierung — Markenaufbau Vorrang</li>
+      <li>Phase 1: keine Preisdifferenzierung, Markenaufbau hat Vorrang</li>
       <li>Ausnahme: Abo-Rabatt 10 %</li>
     </ul>
   </div>
@@ -1190,6 +1240,7 @@ svg.plzsvg {
       </div>
     </div>
   </div>
+  <div class="src">Preise: eigene Wettbewerbsrecherche (Coffee Circle, 19grams, Five Elephant, The Barn), Okt. 2026 · Kosten und Deckungsbeitrag: Planannahmen</div>
   <span class="pnum">08 / 13</span>
 </div>
 
@@ -1202,7 +1253,7 @@ svg.plzsvg {
   <div class="dchain">
     <div class="dnode">
       <div class="dbox lt">Farm&shy;partner</div>
-      <div class="dlabel">Äthiopien · etc.</div>
+      <div class="dlabel">Direct Trade, 3 Länder</div>
     </div>
     <div class="darr"></div>
     <div class="dnode">
@@ -1217,14 +1268,14 @@ svg.plzsvg {
     <div class="darr"></div>
     <div class="dnode">
       <div class="dbox lt">Kunde</div>
-      <div class="dlabel">Lena, Jonas, …</div>
+      <div class="dlabel">Lena · Jonas · Schenkende</div>
     </div>
   </div>
   <div class="dbullets">
-    <div class="db"><strong>Direkter Vertrieb</strong> — kein Mittler, volle Marge</div>
-    <div class="db"><strong>Single-Channel D2C</strong> — Daten- und Story-Hoheit</div>
+    <div class="db"><strong>Direkter Vertrieb:</strong> kein Mittler, volle Marge</div>
+    <div class="db"><strong>Single-Channel D2C:</strong> Daten- und Story-Hoheit</div>
     <div class="db">Kein LEH · kein Aggregator · kein Marktplatz</div>
-    <div class="db">Café Wurzelwerk = physischer Touch-Point</div>
+    <div class="db">Café und Märkte: nur Probieren, verkauft wird im Shop</div>
   </div>
   <div class="dcompare">
     <div class="dcomp-h">D2C</div>
@@ -1249,7 +1300,7 @@ svg.plzsvg {
     <div class="rule"></div>
     <ul class="bl">
       <li>Werbebotschaft: <strong>„Kaffee mit Gesicht."</strong></li>
-      <li><strong>USP:</strong> Anbauer-Portrait auf jeder Packung</li>
+      <li><strong>USP:</strong> Anbauerportrait auf jeder Packung</li>
       <li><strong>UAP:</strong> „Du weißt, wer deinen Kaffee anbaut."</li>
       <li>Lasswell-Formel: Wer · Was · Kanal · Wem · Wirkung</li>
       <li>Schwerpunkt: <strong>BTL vor ATL</strong></li>
@@ -1259,19 +1310,20 @@ svg.plzsvg {
     <div class="kicker">Botschaft &amp; Kanäle</div>
     <div class="kclaim">
       <div class="kct">"Kaffee mit Gesicht."</div>
-      <div class="kcs">USP: Anbauer-Portrait auf jeder Packung<br>UAP: Du weißt, wer deinen Kaffee anbaut.</div>
+      <div class="kcs">USP: Anbauerportrait auf jeder Packung<br>UAP: Du weißt, wer deinen Kaffee anbaut.</div>
     </div>
-    <div class="kbt">ATL — Above the Line</div>
+    <div class="kbt">ATL: Above the Line</div>
     <div class="ktags">
-      <div class="ktag atl">Instagram / Meta Ads</div>
-      <div class="ktag atl">PR · Earned Media</div>
+      <div class="ktag atl">Online-Werbung (Meta Ads)</div>
+      <div class="ktag atl">Public Relations</div>
     </div>
-    <div class="kbt">BTL — Below the Line</div>
+    <div class="kbt">BTL: Below the Line</div>
     <div class="ktags">
       <div class="ktag">Instagram Organic</div>
       <div class="ktag">Newsletter</div>
       <div class="ktag">Micro-Influencer</div>
       <div class="ktag">Direktmarketing</div>
+      <div class="ktag">Probier-Aktionen (Café, Märkte)</div>
       <div class="ktag">Crowdfunding Startnext</div>
     </div>
   </div>
@@ -1283,7 +1335,7 @@ svg.plzsvg {
   <div class="vbar"></div>
   <span class="btag">RootBag</span>
   <div class="kicker">Konsumentenverhalten</div>
-  <div class="htitle">Wer kauft RootBag — und warum.</div>
+  <div class="htitle">Wer kauft RootBag, und warum?</div>
   <div class="sorrow">
     <div class="sorbox">
       <div class="sorlab">Stimulus</div>
@@ -1303,9 +1355,9 @@ svg.plzsvg {
   <div class="pcard">
     <div class="pav">LH</div>
     <div class="pinfo">
-      <div class="pname">Lena Hoffmann — Kern-Persona</div>
+      <div class="pname">Lena Hoffmann, Kern-Persona</div>
       <div class="pmeta">32 · Leipzig · UX-Designerin · Haushaltsnetto >3.000 €</div>
-      <div class="ppain">„Ich zahle mehr für fairen Kaffee — aber ich weiß nicht, bei wem mein Geld landet."</div>
+      <div class="ppain">„Ich zahle mehr für fairen Kaffee, aber ich weiß nicht, bei wem mein Geld landet.“</div>
     </div>
     <div class="ptrig">
       <div class="ptitem">Mehrets Gesicht im Instagram-Feed</div>
@@ -1336,7 +1388,7 @@ svg.plzsvg {
     <div class="citem">
       <div class="cmark">✓</div>
       <div class="ctitle">Markenversprechen ↔ Produkt</div>
-      <div class="cdesc">Transparenz ins Produkt eingebaut — kein Label.</div>
+      <div class="cdesc">Transparenz steckt im Produkt, nicht auf einem Label.</div>
     </div>
     <div class="citem">
       <div class="cmark">✓</div>
@@ -1358,8 +1410,7 @@ svg.plzsvg {
       <div class="frule"></div>
     </div>
     <div class="fclose">
-      Marktlücke. Konsistentes Konzept. Realistische Zahlen.<br>
-      Das Einzige, was fehlt: <em>der erste echte Kunde.</em>
+      Die Marktlücke ist belegt, das Konzept hängt zusammen und die Kalkulation geht auf. Was noch fehlt, sind <em>echte Kundendaten.</em>
     </div>
   </div>
   <div class="r">
@@ -1378,6 +1429,7 @@ svg.plzsvg {
         <div class="fsi-lab">Ziel-Kunden nach 12 Monaten</div>
       </div>
     </div>
+    <div class="fnote"><strong>Annahmen und nächste Schritte:</strong> Alle Zahlen sind Planannahmen. Die Kosten pro Neukunde messen wir im Launch, den Namen RootBag prüfen wir vor dem Start beim DPMA.</div>
   </div>
   <span class="pnum">13 / 13</span>
 </div>
@@ -1385,7 +1437,7 @@ svg.plzsvg {
 <!-- ══════════ NAV ══════════ -->
 <div class="nav">
   <button id="bp" onclick="go(-1)" disabled>← Zurück</button>
-  <span id="sc">1 / 14</span>
+  <span id="sc">Titel</span>
   <button id="bn" onclick="go(1)">Weiter →</button>
   <button id="bf" onclick="toggleFS()" title="Vollbild (F)">⤢</button>
 </div>
@@ -1397,7 +1449,7 @@ function go(d) {
   slides[cur].classList.remove('active');
   cur = Math.max(0, Math.min(slides.length-1, cur+d));
   slides[cur].classList.add('active');
-  document.getElementById('sc').textContent = (cur+1)+' / '+slides.length;
+  document.getElementById('sc').textContent = cur===0 ? 'Titel' : cur+' / '+(slides.length-1);
   document.getElementById('bp').disabled = cur===0;
   document.getElementById('bn').disabled = cur===slides.length-1;
 }
